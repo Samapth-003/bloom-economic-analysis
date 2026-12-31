@@ -1,0 +1,242 @@
+[
+  {
+    "uid": "demo-09-1",
+    "entity": "IN",
+    "at": "2026-07-12T15:30:00+05:30",
+    "source": "Example economic bulletin",
+    "indicator": "Consumer inflation",
+    "unit": "%",
+    "period": "2026-06",
+    "value": 4.2
+  },
+  {
+    "uid": "demo-09-2",
+    "entity": "IN",
+    "at": "2026-08-12T15:30:00+05:30",
+    "source": "Example economic bulletin",
+    "indicator": "Consumer inflation",
+    "unit": "%",
+    "period": "2026-07",
+    "value": 4.8
+  },
+  {
+    "uid": "demo-09-3",
+    "entity": "IN",
+    "at": "2026-09-12T15:30:00+05:30",
+    "source": "Example economic bulletin",
+    "indicator": "Consumer inflation",
+    "unit": "%",
+    "period": "2026-08",
+    "value": 4.4
+  },
+  {
+    "uid": "demo-09-4",
+    "entity": "IN",
+    "at": "2026-10-12T15:30:00+05:30",
+    "source": "Example economic bulletin",
+    "indicator": "Consumer inflation",
+    "unit": "%",
+    "period": "2026-09",
+    "value": 4.1
+  },
+  {
+    "uid": "demo-09-5",
+    "entity": "IN",
+    "at": "2026-11-12T15:30:00+05:30",
+    "source": "Example economic bulletin",
+    "indicator": "Consumer inflation",
+    "unit": "%",
+    "period": "2026-10",
+    "value": 4.3
+  },
+  {
+    "uid": "demo-09-6",
+    "entity": "IN",
+    "at": "2026-12-12T15:30:00+05:30",
+    "source": "Example economic bulletin",
+    "indicator": "Consumer inflation",
+    "unit": "%",
+    "period": "2026-11",
+    "value": 4.0
+  },
+  {
+    "uid": "demo-09-7",
+    "entity": "IN",
+    "at": "2026-07-12T15:30:00+05:30",
+    "source": "Example economic bulletin",
+    "indicator": "Policy rate",
+    "unit": "%",
+    "period": "2026-06",
+    "value": 6
+  },
+  {
+    "uid": "demo-09-8",
+    "entity": "IN",
+    "at": "2026-08-12T15:30:00+05:30",
+    "source": "Example economic bulletin",
+    "indicator": "Policy rate",
+    "unit": "%",
+    "period": "2026-07",
+    "value": 6
+  },
+  {
+    "uid": "demo-09-9",
+    "entity": "IN",
+    "at": "2026-09-12T15:30:00+05:30",
+    "source": "Example economic bulletin",
+    "indicator": "Policy rate",
+    "unit": "%",
+    "period": "2026-08",
+    "value": 5.75
+  },
+  {
+    "uid": "demo-09-10",
+    "entity": "IN",
+    "at": "2026-10-12T15:30:00+05:30",
+    "source": "Example economic bulletin",
+    "indicator": "Policy rate",
+    "unit": "%",
+    "period": "2026-09",
+    "value": 5.75
+  },
+  {
+    "uid": "demo-09-11",
+    "entity": "IN",
+    "at": "2026-11-12T15:30:00+05:30",
+    "source": "Example economic bulletin",
+    "indicator": "Policy rate",
+    "unit": "%",
+    "period": "2026-10",
+    "value": 5.5
+  },
+  {
+    "uid": "demo-09-12",
+    "entity": "IN",
+    "at": "2026-12-12T15:30:00+05:30",
+    "source": "Example economic bulletin",
+    "indicator": "Policy rate",
+    "unit": "%",
+    "period": "2026-11",
+    "value": 5.5
+  },
+  {
+    "uid": "demo-09-13",
+    "entity": "IN",
+    "at": "2026-07-12T15:30:00+05:30",
+    "source": "Example economic bulletin",
+    "indicator": "Industrial output",
+    "unit": "index",
+    "period": "2026-06",
+    "value": 144
+  },
+  {
+    "uid": "demo-09-14",
+    "entity": "IN",
+    "at": "2026-08-12T15:30:00+05:30",
+    "source": "Example economic bulletin",
+    "indicator": "Industrial output",
+    "unit": "index",
+    "period": "2026-07",
+    "value": 142
+  },
+  {
+    "uid": "demo-09-15",
+    "entity": "IN",
+    "at": "2026-09-12T15:30:00+05:30",
+    "source": "Example economic bulletin",
+    "indicator": "Industrial output",
+    "unit": "index",
+    "period": "2026-08",
+    "value": 147
+  },
+  {
+    "uid": "demo-09-16",
+    "entity": "IN",
+    "at": "2026-10-12T15:30:00+05:30",
+    "source": "Example economic bulletin",
+    "indicator": "Industrial output",
+    "unit": "index",
+    "period": "2026-09",
+    "value": 151
+  },
+  {
+    "uid": "demo-09-17",
+    "entity": "IN",
+    "at": "2026-11-12T15:30:00+05:30",
+    "source": "Example economic bulletin",
+    "indicator": "Industrial output",
+    "unit": "index",
+    "period": "2026-10",
+    "value": 149
+  },
+  {
+    "uid": "demo-09-18",
+    "entity": "IN",
+    "at": "2026-12-12T15:30:00+05:30",
+    "source": "Example economic bulletin",
+    "indicator": "Industrial output",
+    "unit": "index",
+    "period": "2026-11",
+    "value": 152
+  },
+  {
+    "uid": "demo-09-19",
+    "entity": "IN",
+    "at": "2026-07-12T15:30:00+05:30",
+    "source": "Example economic bulletin",
+    "indicator": "Exports",
+    "unit": "USD bn",
+    "period": "2026-06",
+    "value": 35
+  },
+  {
+    "uid": "demo-09-20",
+    "entity": "IN",
+    "at": "2026-08-12T15:30:00+05:30",
+    "source": "Example economic bulletin",
+    "indicator": "Exports",
+    "unit": "USD bn",
+    "period": "2026-07",
+    "value": 37
+  },
+  {
+    "uid": "demo-09-21",
+    "entity": "IN",
+    "at": "2026-09-12T15:30:00+05:30",
+    "source": "Example economic bulletin",
+    "indicator": "Exports",
+    "unit": "USD bn",
+    "period": "2026-08",
+    "value": 38
+  },
+  {
+    "uid": "demo-09-22",
+    "entity": "IN",
+    "at": "2026-10-12T15:30:00+05:30",
+    "source": "Example economic bulletin",
+    "indicator": "Exports",
+    "unit": "USD bn",
+    "period": "2026-09",
+    "value": 36
+  },
+  {
+    "uid": "demo-09-23",
+    "entity": "IN",
+    "at": "2026-11-12T15:30:00+05:30",
+    "source": "Example economic bulletin",
+    "indicator": "Exports",
+    "unit": "USD bn",
+    "period": "2026-10",
+    "value": 39
+  },
+  {
+    "uid": "demo-09-24",
+    "entity": "IN",
+    "at": "2026-12-12T15:30:00+05:30",
+    "source": "Example economic bulletin",
+    "indicator": "Exports",
+    "unit": "USD bn",
+    "period": "2026-11",
+    "value": 40
+  }
+]

@@ -1,0 +1,6 @@
+*
+!requirements.txt
+!bloom_economic_analysis/
+!bloom_economic_analysis/**
+**/__pycache__/
+**/*.pyc
