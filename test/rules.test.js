@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { parseBatch } from "../shared/bloom-core.js";
 import { record, series, shiftMonth, summarize } from "../src/index.js";
+import { SOURCES, newFigures, readCpi, readGdp, readIip } from "../src/sources.js";
 
 const v = (period, value, more = {}) => ({ uid: `${more.indicator ?? "x"}-${period}-${more.at ?? ""}`.replace(/[^\w-]/g, ""), country: "IN", at: "2026-12-14T16:00:00+05:30", source: { name: "Test" }, quality: "user", indicator: "CPI", unit: "index", period, value, ...more });
 const load = (...rows) => parseBatch(record, rows);
@@ -40,4 +41,26 @@ test("the bundled official index reproduces the published inflation rate", () =>
   }
   assert.equal(of("Policy rate").at(-1).value, 6);
   assert.ok(all.every((s) => s.points.every((p) => p.source.url && p.quality === "reported")));
+});
+test("answers of the ministry's data service become figures", () => {
+  const row = { base_year: "2024", series: "Current", year: "2026", month: "November", state: "All India", sector: "Combined", division: "CPI (General)", group: null, class: null, item: null, index: "110.43", inflation: "6.17" };
+  const food = { ...row, division: "Food and beverages", group: "Food", index: "113.89", inflation: "9.04" };
+  const found = readCpi([row, { ...row, year: "2025", index: "104.01", inflation: null }, { ...row, sector: "Rural", index: "111.18" }], [food, { ...food, class: "Cereals and cereal products", inflation: "8.32" }]);
+  assert.deepEqual(found.map((r) => [r.indicator, r.period, r.value]), [["CPI", "2026-11", 110.43], ["Retail inflation", "2026-11", 6.17], ["CPI", "2025-11", 104.01], ["Food inflation", "2026-11", 9.04]]);
+  assert.equal(readIip([{ base_year: "2022-23", year: 2026, month: "November", type: "General", category: "General", index: "117.8" }])[0].value, 117.8);
+  const q = (year, quarter, constant_price) => ({ base_year: "2022-23", indicator: "Gross Domestic Product", year, quarter, constant_price });
+  assert.deepEqual(readGdp([q("2026-27", "Q2", "8138585"), q("2025-26", "Q2", "7541258"), q("2025-26", "Q4", "8880334"), q("2024-25", "Q4", "8180413")]).map((r) => [r.period, r.value]), [["2026-09", 7.9], ["2026-03", 8.6]]);
+});
+test("only new and revised figures are kept, and a revision replaces the old value", () => {
+  const now = "2027-01-01T09:00:00Z", old = load(v("2026-10", 126.3, { indicator: "Industrial production", base: "2022-23=100", frequency: "month" }));
+  const figure = (period, value) => ({ indicator: "Industrial production", unit: "index", base: "2022-23=100", frequency: "month", period, value });
+  const fresh = parseBatch(record, newFigures([figure("2026-10", 127.4), figure("2026-11", 117.8)], old, now));
+  assert.equal(fresh.length, 2);
+  assert.equal(series([...old, ...fresh])[0].points[0].revisedFrom, 126.3);
+  assert.equal(newFigures([figure("2026-10", 127.4), figure("2026-11", 117.8)], [...old, ...fresh], now).length, 0);
+});
+test("a changed or empty answer is an error, not silence", async () => {
+  const iip = SOURCES.find((s) => s.id === "iip"), run = (text) => iip.fetch({ get: async () => text, now: "2027-01-01T09:00:00Z", records: [] });
+  await assert.rejects(run('{"data":[],"statusCode":true}'), /base may have changed/);
+  await assert.rejects(run("<html>"), /does not understand/);
 });
