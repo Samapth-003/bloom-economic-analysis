@@ -40,7 +40,16 @@ console.log(summarize(records));
 
 ## Real data
 
+`collect.mjs` reads retail prices (`cpi`), industrial production (`iip`) and GDP growth (`gdp`) from the statistics ministry's free data service, without an account. It saves new figures and revisions. The service gives no release dates, so those figures show when they were first seen. The policy rate and wholesale prices are not covered there and have to be added by hand.
+
 `src/official.json` holds figures read from official releases on 1 January 2027. Each names its release. Some Reserve Bank decisions come from a public list, and the wholesale index from a news report of the official release; both are named too. The page opens with these figures. The service starts with invented sample data, so import `src/official.json` into a live service if you want them there.
+
+Fetch from a public source into a running live service:
+
+```sh
+SERVICE_KEY="the same key" node collect.mjs            # lists the sources and their terms
+SERVICE_KEY="the same key" node collect.mjs <source> --every 30
+```
 
 You can import CSV or JSON on the page. Dates are read day first, a time without a zone is Indian time, and a column such as `revenue (crore)` is converted to rupees.
 
